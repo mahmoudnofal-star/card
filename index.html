@@ -58,7 +58,10 @@ footer{margin-top:28px;text-align:center}footer img{width:150px}
 const f=document.getElementById('flip');const t=()=>f.classList.toggle('on');
 f.addEventListener('click',t);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
 const s=document.getElementById('save'),m=document.getElementById('msg');
-if(/Android/i.test(navigator.userAgent)){s.href='intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/raw_contact;S.name=Mahmoud%20Nofal;S.phone=%2B201000500091;S.email=mnofal%40globalcorp-fin.com;S.company=GlobalCorp%20Financial%20Services;S.job_title=Deputy%20CEO%20%E2%80%93%20Business%20Development;S.postal=Park%20St.%20East%2C%20New%20Cairo%2C%204th%20Floor%2C%20Cairo%2C%20Egypt;S.notes=LinkedIn%3A%20linkedin.com%2Fin%2Fmahmoudnofal-leasing%20%7C%20www.globalcorp-fin.com;i.phone_type=2;end';m.textContent='Opens your Contacts app, ready to save.'}
+if(/Android/i.test(navigator.userAgent)){const it='intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/raw_contact;S.name=Mahmoud%20Nofal;S.phone=%2B201000500091;S.email=mnofal%40globalcorp-fin.com;S.company=GlobalCorp%20Financial%20Services;S.job_title=Deputy%20CEO%20%E2%80%93%20Business%20Development;S.postal=Park%20St.%20East%2C%20New%20Cairo%2C%204th%20Floor%2C%20Cairo%2C%20Egypt;S.notes=LinkedIn%3A%20linkedin.com%2Fin%2Fmahmoudnofal-leasing%20%7C%20www.globalcorp-fin.com;i.phone_type=2;S.browser_fallback_url=https%3A%2F%2Fmahmoudnofal-star.github.io%2Fcard%2Fmahmoud-nofal.vcf;end';
+s.addEventListener('click',e=>{e.preventDefault();m.textContent='Opening your Contacts app…';
+let gone=false;const v=()=>{if(document.hidden)gone=true};document.addEventListener('visibilitychange',v);
+location.href=it;setTimeout(()=>{document.removeEventListener('visibilitychange',v);if(!gone&&!document.hidden){m.textContent='Tap the downloaded file, then Save.';location.href='mahmoud-nofal.vcf'}},1600)});m.textContent='Opens your Contacts app, ready to save.'}
 else{m.textContent='Opens the contact card. Tap Create New Contact.'}
 }</script>
 </body></html>
