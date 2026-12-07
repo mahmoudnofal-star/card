@@ -43,7 +43,7 @@ footer{margin-top:28px;text-align:center}footer img{width:150px}
 <p class="hint">Tap the card to turn it over</p>
 <h1>Mahmoud Nofal</h1>
 <p class="ti">Deputy CEO – Business Development<br>GlobalCorp Financial Services</p>
-<a class="save" id="save" href="mahmoud-nofal.vcf"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 8c0-3.3 3.6-6 8-6 1 0 2 .1 2.8.4A5 5 0 0 0 19 20zm15-6h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg>Save contact</a>
+<a class="save" id="save" href="mahmoud-nofal.vcf" type="text/vcard"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 8c0-3.3 3.6-6 8-6 1 0 2 .1 2.8.4A5 5 0 0 0 19 20zm15-6h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg>Save contact</a>
 <p class="msg" id="msg"></p>
 <div class="grid">
 <a class="a" href="tel:+201000500091"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span><b>Call</b><small>+20 100 050 0091</small></span></a>
@@ -57,7 +57,9 @@ footer{margin-top:28px;text-align:center}footer img{width:150px}
 <script>{
 const f=document.getElementById('flip');const t=()=>f.classList.toggle('on');
 f.addEventListener('click',t);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
-const m=document.getElementById('msg');
-m.textContent=/iPhone|iPad/i.test(navigator.userAgent)?'Tap Create New Contact.':'Tap Download, then Open, then Save.';
+const m=document.getElementById('msg'),s=document.getElementById('save');
+if(/Android/i.test(navigator.userAgent)){s.setAttribute('download','Mahmoud-Nofal.vcf');m.textContent='Tap Save contact, then tap Open at the bottom of the screen, then Save.';
+s.addEventListener('click',()=>{m.textContent='Downloaded. Tap Open at the bottom, or the download in your notifications, then Save.'})}
+else{m.textContent='Tap Save contact, then Create New Contact.'}
 }</script>
 </body></html>
